@@ -2,12 +2,12 @@
 """The gatekeeper for docs/data/ideas.json. Nothing reaches the site except through here.
 
   python3 scripts/ideas.py add new.json          check one idea (or a list) and add it
-  python3 scripts/ideas.py reject "Name" "Why" [url]   log an idea that was turned down
+  python3 scripts/ideas.py reject no.json        log ideas turned down: [{"name", "why", "url"}]
   python3 scripts/ideas.py ran COUNT "note"      record that today's check happened
   python3 scripts/ideas.py check                 check the whole file
   python3 scripts/ideas.py known                 list names already published or turned down
 """
-import datetime, html, json, math, os, re, sys, urllib.error, urllib.request
+import datetime, html, ipaddress, json, math, os, re, socket, sys, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
 
@@ -141,9 +141,26 @@ def clashes(i, d):
     return out
 
 
+def public(url):
+    """Refuse anything but https to a public address, so a link cannot reach a private machine."""
+    u = urlparse(url)
+    if u.scheme != "https" or not u.hostname or u.port not in (None, 443):
+        raise ValueError("only ordinary https links are allowed")
+    for a in socket.getaddrinfo(u.hostname, 443, type=socket.SOCK_STREAM):
+        if not ipaddress.ip_address(a[4][0].split("%")[0]).is_global:
+            raise ValueError("the link points to a private address")
+
+
+class SafeRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        public(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def page(url):
+    public(url)
     q = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; idea-radar/1.0)"})
-    with urllib.request.urlopen(q, timeout=20) as r:
+    with urllib.request.build_opener(SafeRedirect).open(q, timeout=20) as r:
         raw = r.read(4_000_000)
     if raw[:5] == b"%PDF-":
         return None
@@ -211,6 +228,24 @@ def add(path, seed=False):
     return 1 if bad else 0
 
 
+def reject(path):
+    d = load()
+    with open(path) as f:
+        new = json.load(f)
+    for r in new if isinstance(new, list) else [new]:
+        name, why, url = (str(r.get(k, "")).strip() for k in ("name", "why", "url"))
+        if not name or not why or len(name) > 90 or len(why) > 300 or (url and not url.startswith("https://")):
+            print(f"refused: {name or '?'}: needs a name, a reason under 300 characters, and an https url if any")
+            return 1
+        if any(alike(o["name"], name) >= .75 for o in d["rejected"]):
+            print(f"already on the list: {name}")
+            continue
+        d["rejected"].insert(0, {"name": name, "why": why, "date": TODAY, **({"url": url} if url else {})})
+        print(f"logged: {name}")
+    save(d)
+    return 0
+
+
 def check():
     d = load()
     out, ids = [], set()
@@ -232,14 +267,8 @@ def check():
 def main(a):
     if a[:1] == ["add"] and len(a) in (2, 3):
         return add(a[1], seed="--seed" in a)
-    if a[:1] == ["reject"] and len(a) in (3, 4):
-        d = load()
-        if any(alike(r["name"], a[1]) >= .75 for r in d["rejected"]):
-            print("already on the list")
-            return 0
-        d["rejected"].insert(0, {"name": a[1], "why": a[2], "date": TODAY, **({"url": a[3]} if len(a) == 4 else {})})
-        save(d)
-        return 0
+    if a[:1] == ["reject"] and len(a) == 2:
+        return reject(a[1])
     if a[:1] == ["ran"] and len(a) == 3 and a[1].isdigit():
         d = load()
         d["lastRun"] = {"date": TODAY, "read": int(a[1]), "note": a[2][:200]}

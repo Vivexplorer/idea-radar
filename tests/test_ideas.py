@@ -78,6 +78,13 @@ class Gatekeeper(unittest.TestCase):
         self.assertEqual(self.add([self.fresh(0)], "the exact words are here"), (0, seeds + 1))
         self.assertEqual(self.add([self.fresh(0)], "something else"), (1, seeds))
 
+    def test_links_cannot_reach_private_machines(self):
+        for u in ("https://127.0.0.1/", "https://169.254.169.254/latest", "https://localhost/", "http://example.com/", "https://10.0.0.1/", "https://[::1]/"):
+            with self.assertRaises(ValueError, msg=u):
+                ideas.public(u)
+        with self.assertRaises(ValueError):
+            ideas.SafeRedirect().redirect_request(None, None, 302, "", {}, "https://127.0.0.1/")
+
     def test_no_more_than_two_a_day(self):
         seeds = sum(1 for i in REAL["ideas"] if i.get("seed"))
         self.assertEqual(self.add([self.fresh(n) for n in range(3)], "exact words"), (1, seeds))
