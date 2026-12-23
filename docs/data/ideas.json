@@ -1,0 +1,895 @@
+{
+ "lastRun": {
+  "date": "2026-12-22",
+  "read": 304,
+  "note": ""
+ },
+ "ideas": [
+  {
+   "id": "trade-licence-exam-prep",
+   "name": "Exam prep for one trade licence",
+   "line": "Practice questions, audio lessons and mock exams for one certification that the big test-prep companies ignore.",
+   "kind": "Course",
+   "buyer": "Working people who need a certificate to earn more: arborists, irrigation techs, backflow testers, pesticide applicators. They pay for the exam themselves and pay again if they fail.",
+   "ai": "Writes practice questions from the public exam outline, explains every answer, turns lessons into audio, and answers students' questions day and night.",
+   "you": "Choose the exam, pay a certified person to check every answer, and spend time where those workers talk online.",
+   "price": "One-time $49 to $229. The arborist course below sells its top plan for $229.",
+   "startCost": "$50 to $300, mostly for an expert to check answers",
+   "firstSale": "4 to 8 weeks",
+   "steps": [
+    "List 10 trade certifications and note the exam fee, the retake fee and how many paid courses already exist for each.",
+    "Pick the one with a high fee and weak courses, then write 100 questions from its public outline.",
+    "Give 30 questions away free in a group for that trade and count how many people ask for more."
+   ],
+   "money": {
+    "unit": "course sales",
+    "lowQty": 10,
+    "highQty": 60,
+    "each": 79,
+    "low": 790,
+    "high": 4740
+   },
+   "strength": "strong",
+   "scores": {
+    "feasible": 7,
+    "virtual": 10,
+    "automated": 8,
+    "scalable": 8,
+    "revenue": 7
+   },
+   "why": {
+    "feasible": "No code needed to start, but you must find a certified person to check the answers.",
+    "virtual": "Everything is sold and delivered online.",
+    "automated": "Once the questions are checked, sales and tutoring run without you.",
+    "scalable": "The same system works for the next licence, one at a time."
+   },
+   "risk": "One wrong answer key ruins trust. Exam bodies protect their real questions, so write your own and never copy theirs.",
+   "proof": [
+    {
+     "claim": "Tree Nerd Academy, a course for the ISA Certified Arborist exam, took in about $38,800 in 30 days.",
+     "url": "https://trustmrr.com/startup/tree-nerd-academy.md",
+     "source": "TrustMRR",
+     "type": "verified",
+     "find": "Last 30 days | $38,7"
+    },
+    {
+     "claim": "FreeTCF, practice tests for a French exam used for Canadian immigration, took in about $19,600 in 30 days.",
+     "url": "https://trustmrr.com/startup/freetcf.md",
+     "source": "TrustMRR",
+     "type": "verified",
+     "find": "Last 30 days | $19,"
+    },
+    {
+     "claim": "The arborist exam costs non-members $396, plus a $50 application, so failing is expensive.",
+     "url": "https://www.isa-arbor.com/Credentials/Common-Questions",
+     "source": "International Society of Arboriculture",
+     "type": "official",
+     "find": "$396 USD"
+    }
+   ],
+   "added": "2026-12-22",
+   "seed": true,
+   "overall": 7.8
+  },
+  {
+   "id": "overlooked-language-course",
+   "name": "A course for a language the big apps skip",
+   "line": "Short daily lessons for a language with millions of speakers and almost no good learning app.",
+   "kind": "Course",
+   "buyer": "Children of immigrants, people marrying into a family, and aid or medical workers. They search for the language by name and find very little.",
+   "ai": "Drafts lessons, example sentences, quizzes and review schedules, and builds the app itself.",
+   "you": "Find two native speakers to correct every lesson and record the audio. AI is weakest in exactly these languages.",
+   "price": "About $9 a month, or a yearly plan",
+   "startCost": "$200 to $800 for native speakers",
+   "firstSale": "2 to 3 months",
+   "steps": [
+    "Search app stores for 15 languages with over 5 million speakers and write down which have no app rated above 4 stars.",
+    "Ask in two diaspora groups what people have tried and why they gave up.",
+    "Make a 7-day email course with a native speaker and see if 50 people sign up."
+   ],
+   "money": {
+    "unit": "paying members",
+    "lowQty": 60,
+    "highQty": 350,
+    "each": 9,
+    "low": 540,
+    "high": 3150
+   },
+   "strength": "strong",
+   "scores": {
+    "feasible": 5,
+    "virtual": 10,
+    "automated": 7,
+    "scalable": 8,
+    "revenue": 6
+   },
+   "why": {
+    "feasible": "Needs native speakers you trust and an app that feels good to use.",
+    "virtual": "Speakers, students and payments are all online.",
+    "automated": "Lessons run alone, but new ones need a human check.",
+    "scalable": "One app can hold many languages."
+   },
+   "risk": "AI makes confident mistakes in rarely written languages. Without native speakers checking, learners will notice and leave.",
+   "proof": [
+    {
+     "claim": "Silq, an app for Central Asian languages started in 2026, took in about $23,600 in 30 days.",
+     "url": "https://trustmrr.com/startup/speak-silq.md",
+     "source": "TrustMRR",
+     "type": "verified",
+     "find": "Last 30 days | $23,"
+    },
+    {
+     "claim": "Its site sells Dari, Pashto and other Central Asian languages.",
+     "url": "https://speaksilq.com",
+     "source": "Silq",
+     "type": "context",
+     "find": "Dari, Pashto"
+    }
+   ],
+   "added": "2026-12-22",
+   "seed": true,
+   "overall": 6.8
+  },
+  {
+   "id": "readable-public-documents",
+   "name": "Fix public documents for screen readers",
+   "line": "Turn a town's or school's old PDFs into files that blind residents can use, charged by the page.",
+   "kind": "Documents",
+   "buyer": "Towns, school districts, libraries and the small web firms that serve them. A federal rule gives larger ones until April 26, 2027 and smaller ones until April 26, 2028.",
+   "ai": "Reads each page, adds headings, table labels and picture descriptions, and rebuilds the reading order.",
+   "you": "Test each file with a real screen reader, fix what AI got wrong, and win the first few contracts.",
+   "price": "$4 to $11 a page is common",
+   "startCost": "Under $50 to start with free checkers",
+   "firstSale": "4 to 10 weeks, because public offices buy slowly",
+   "steps": [
+    "Learn to test a PDF with the free PAC checker and the NVDA screen reader.",
+    "Run the checker on 20 public PDFs from nearby towns and save the results.",
+    "Send three web firms that build town sites one fixed file each, with before and after results."
+   ],
+   "money": {
+    "unit": "pages fixed",
+    "lowQty": 150,
+    "highQty": 600,
+    "each": 6,
+    "low": 900,
+    "high": 3600
+   },
+   "strength": "some",
+   "scores": {
+    "feasible": 6,
+    "virtual": 9,
+    "automated": 6,
+    "scalable": 6,
+    "revenue": 7
+   },
+   "why": {
+    "feasible": "The skill is learnable in weeks, but public offices are slow to buy.",
+    "virtual": "Files arrive and leave by email. A few offices want a call.",
+    "automated": "AI does most of the tagging, and a person must test each file.",
+    "scalable": "More pages means more checking time, though repeat forms get fast."
+   },
+   "risk": "The deadline already moved once, and a federal small-business office has asked for the rule to be withdrawn for small towns. Sell to larger ones first.",
+   "proof": [
+    {
+     "claim": "The federal rule sets April 26, 2027 for governments serving 50,000 or more people, and April 26, 2028 for smaller ones.",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-20/html/2026-07663.htm",
+     "source": "Federal Register",
+     "type": "official",
+     "find": "to April 26, 2028"
+    },
+    {
+     "claim": "One provider publishes a starting price of $7.50 a page for PDFs.",
+     "url": "https://accessible.org/pricing/",
+     "source": "Accessible.org",
+     "type": "price",
+     "find": "PDFs start at $7.50 per page"
+    },
+    {
+     "claim": "A small accessibility service started in 2026 took in about $1,200 in 30 days.",
+     "url": "https://trustmrr.com/startup/adawcag.md",
+     "source": "TrustMRR",
+     "type": "verified",
+     "find": "Last 30 days | $1,"
+    },
+    {
+     "claim": "The SBA's Office of Advocacy asked the Justice Department to withdraw the rule.",
+     "url": "https://advocacy.sba.gov/2026/06/23/advocacy-recommends-that-doj-withdraw-ada-accessibility-rule-for-small-governments/",
+     "source": "SBA Office of Advocacy",
+     "type": "official",
+     "find": "should withdraw this rulemaking"
+    }
+   ],
+   "added": "2026-12-22",
+   "seed": true,
+   "overall": 6.7
+  },
+  {
+   "id": "hidden-jobs-feed",
+   "name": "A feed of jobs that never reach LinkedIn",
+   "line": "Watch company career pages in one narrow field and send members new openings before the big job sites have them.",
+   "kind": "Data",
+   "buyer": "Job seekers in one field where being early matters: wind technicians, museum staff, lab managers, remote bookkeepers.",
+   "ai": "Checks hundreds of career pages each day, pulls out new jobs, removes duplicates and fake posts, and matches them to each member.",
+   "you": "Pick the field, build the list of employers, and answer members in the group.",
+   "price": "$10 to $20 a month",
+   "startCost": "$10 to $40 a month for hosting",
+   "firstSale": "3 to 6 weeks",
+   "steps": [
+    "Choose one job type and list 150 employers that post on their own sites.",
+    "Collect openings for a week and count how many were missing from LinkedIn and Indeed.",
+    "Post the ten best in a group for that job each day and offer the full list for $10."
+   ],
+   "money": {
+    "unit": "members",
+    "lowQty": 40,
+    "highQty": 250,
+    "each": 15,
+    "low": 600,
+    "high": 3750
+   },
+   "strength": "strong",
+   "scores": {
+    "feasible": 6,
+    "virtual": 10,
+    "automated": 9,
+    "scalable": 8,
+    "revenue": 7
+   },
+   "why": {
+    "feasible": "The checking is easy to build. Getting the first 50 members is the hard part.",
+    "virtual": "It is a website and a group chat.",
+    "automated": "Collecting, sorting and sending can all run on a timer.",
+    "scalable": "Each new field reuses the same system."
+   },
+   "risk": "Members cancel as soon as they get hired, so you always need new ones. Read each site's rules and skip those that ban automated reading.",
+   "proof": [
+    {
+     "claim": "DirectRoles, started in July 2026, took in about $24,000 in 30 days.",
+     "url": "https://trustmrr.com/startup/directroles.md",
+     "source": "TrustMRR",
+     "type": "verified",
+     "find": "Last 30 days | $23,"
+    },
+    {
+     "claim": "It earns through subscriptions to jobs found on company career pages.",
+     "url": "https://www.starterstory.com/businesses/directroles",
+     "source": "Starter Story",
+     "type": "context",
+     "find": "pulls from company career pages"
+    }
+   ],
+   "added": "2026-12-22",
+   "seed": true,
+   "overall": 7.7
+  },
+  {
+   "id": "commission-statement-converter",
+   "name": "Turn insurance commission PDFs into spreadsheets",
+   "line": "Independent insurance agencies get a different PDF from every insurer. Upload them all and get one clean, matched sheet.",
+   "kind": "Software",
+   "buyer": "Independent insurance agencies with 2 to 20 people, where someone retypes commission statements every month to check they were paid correctly.",
+   "ai": "Reads each insurer's layout, pulls out policy numbers and amounts, and flags payments that are missing or short.",
+   "you": "Collect sample statements, check the totals, and add new layouts when an agency sends one that fails.",
+   "price": "$59 a month",
+   "startCost": "Under $100",
+   "firstSale": "6 to 10 weeks",
+   "steps": [
+    "Ask five agency owners how they check commissions today and how long it takes.",
+    "Get sample statements with names removed and test how often AI gets every total right.",
+    "Do one month's statements by hand for one agency, for free, and ask what it was worth."
+   ],
+   "money": {
+    "unit": "agencies",
+    "lowQty": 15,
+    "highQty": 60,
+    "each": 59,
+    "low": 885,
+    "high": 3540
+   },
+   "strength": "some",
+   "scores": {
+    "feasible": 5,
+    "virtual": 10,
+    "automated": 9,
+    "scalable": 8,
+    "revenue": 7
+   },
+   "why": {
+    "feasible": "Totals must be exactly right, and you need real statements to build with.",
+    "virtual": "Upload, download, pay online.",
+    "automated": "Runs itself once an insurer's layout is known.",
+    "scalable": "Each layout you add helps every customer."
+   },
+   "risk": "These files hold private financial details, so storage and deletion must be handled properly from day one. Bigger agency systems may add the same feature.",
+   "proof": [
+    {
+     "claim": "Bank Statement Converter, the same idea for bank PDFs, reached $16,000 a month with one person.",
+     "url": "https://founderreports.com/interview/bank-statement-converter/",
+     "source": "Founder Reports",
+     "type": "reported",
+     "find": "$16,000 in monthly recurring revenue"
+    },
+    {
+     "claim": "Commission Tracker, older software for these agencies, starts at $67 a month for one user.",
+     "url": "https://slashdot.org/software/p/Commission-Tracker-for-Insurance/",
+     "source": "Slashdot",
+     "type": "price",
+     "find": "$67 per month for first user license"
+    }
+   ],
+   "added": "2026-12-22",
+   "seed": true,
+   "overall": 7.4
+  },
+  {
+   "id": "checked-buyer-list",
+   "name": "A checked contact list for one kind of buyer",
+   "line": "A searchable, always-current list of one hard-to-find group, such as museum shops that stock small brands.",
+   "kind": "Data",
+   "buyer": "Small brands, authors and makers who would otherwise spend weeks finding who to email: gift shops, film festivals, podcasts that book trade guests.",
+   "ai": "Finds candidates, reads their sites, fills in what they buy and how to pitch them, and rechecks every entry each month.",
+   "you": "Choose the group, spot-check entries, and remove anyone who asks.",
+   "price": "$39 a month, or a one-time export",
+   "startCost": "$20 to $60 a month",
+   "firstSale": "3 to 6 weeks",
+   "steps": [
+    "Pick a buyer that sellers complain they cannot find, and collect 200 by hand and AI.",
+    "Give five sellers 20 entries each and ask how many replied to them.",
+    "Sell the first full list as a $29 file before building any website."
+   ],
+   "money": {
+    "unit": "subscribers",
+    "lowQty": 15,
+    "highQty": 80,
+    "each": 39,
+    "low": 585,
+    "high": 3120
+   },
+   "strength": "strong",
+   "scores": {
+    "feasible": 6,
+    "virtual": 10,
+    "automated": 8,
+    "scalable": 7,
+    "revenue": 6
+   },
+   "why": {
+    "feasible": "You can sell a plain file first. Choosing the right group is the hard part.",
+    "virtual": "It is a list with a website on top.",
+    "automated": "Monthly rechecks run alone, with a quick human look.",
+    "scalable": "New groups can be added, but each needs its own customers."
+   },
+   "risk": "An old list is worthless, and so is one anybody can make with a single AI question. Use business contacts only and follow email and privacy law.",
+   "proof": [
+    {
+     "claim": "Angel Match, a list of about 125,000 investors, took in about $21,000 in 30 days and over $1 million in total.",
+     "url": "https://trustmrr.com/startup/angel-match.md",
+     "source": "TrustMRR",
+     "type": "verified",
+     "find": "Last 30 days | $21,2"
+    },
+    {
+     "claim": "It also sells to customers who want the outreach done for them, at $1,500 a month.",
+     "url": "https://angelmatch.io/pricing",
+     "source": "Angel Match",
+     "type": "price",
+     "find": "$1,500 per month"
+    }
+   ],
+   "added": "2026-12-22",
+   "seed": true,
+   "overall": 7.2
+  },
+  {
+   "id": "board-meeting-minutes",
+   "name": "Formal minutes for condo and HOA boards",
+   "line": "Boards send a recording and get back proper minutes the next day, with motions, votes and action items.",
+   "kind": "Service",
+   "buyer": "Homeowner associations, condo boards and the property managers who run dozens of them. Their volunteers hate this job.",
+   "ai": "Transcribes the recording and writes it up in the board's own format, leaving out gossip and arguments.",
+   "you": "Check names, votes and motions against the recording, about 15 minutes a meeting.",
+   "price": "$35 to $59 a meeting",
+   "startCost": "Under $30",
+   "firstSale": "2 to 4 weeks",
+   "steps": [
+    "Make sample minutes from a public board meeting on YouTube.",
+    "Send the sample to 20 property managers and offer the first meeting free.",
+    "Time yourself on five meetings and set your price from that."
+   ],
+   "money": {
+    "unit": "meetings",
+    "lowQty": 10,
+    "highQty": 50,
+    "each": 45,
+    "low": 450,
+    "high": 2250
+   },
+   "strength": "thin",
+   "scores": {
+    "feasible": 8,
+    "virtual": 10,
+    "automated": 8,
+    "scalable": 6,
+    "revenue": 5
+   },
+   "why": {
+    "feasible": "You can make a sample today with tools you already have.",
+    "virtual": "Recordings come in and documents go out.",
+    "automated": "Only the final check needs a person.",
+    "scalable": "One property manager can bring 30 boards, but each meeting needs a check."
+   },
+   "risk": "Meeting apps already write free summaries. The selling point is correct, formal minutes a person stands behind, so accuracy is everything.",
+   "proof": [
+    {
+     "claim": "FirstMotion sells HOA minutes at $35 a meeting and puts human minute-takers at $150 to $400. That range is its own claim.",
+     "url": "https://firstmotion.pages.dev/blog/the-35-dollar-question",
+     "source": "FirstMotion",
+     "type": "price",
+     "find": "range from $150 to $400"
+    },
+    {
+     "claim": "Minutes Solutions is an established company that takes minutes for condo and HOA boards.",
+     "url": "https://minutessolutions.com",
+     "source": "Minutes Solutions",
+     "type": "context",
+     "find": "Condominiums & HOAs"
+    }
+   ],
+   "added": "2026-12-22",
+   "seed": true,
+   "overall": 7.4
+  },
+  {
+   "id": "fire-department-grants",
+   "name": "Grant applications for small fire departments",
+   "line": "Volunteer departments need trucks and gear and have nobody to write the application. You write it for a flat fee.",
+   "kind": "Service",
+   "buyer": "Volunteer and small-town fire departments applying for federal, state and foundation money.",
+   "ai": "Reads the rules, pulls local statistics, drafts each section, and checks the draft against the scoring guide.",
+   "you": "Interview the chief, get the real numbers, and make sure every fact is true. A false statement to a federal program is a crime.",
+   "price": "$900 to $1,200 an application",
+   "startCost": "Under $50",
+   "firstSale": "6 to 12 weeks, tied to grant deadlines",
+   "steps": [
+    "Read one funded application and the current federal scoring guide from start to finish.",
+    "List state and foundation grants for fire departments that are open in the next 90 days.",
+    "Offer to write one small foundation grant free, to earn a reference."
+   ],
+   "money": {
+    "unit": "applications",
+    "lowQty": 1,
+    "highQty": 4,
+    "each": 900,
+    "low": 900,
+    "high": 3600
+   },
+   "strength": "some",
+   "scores": {
+    "feasible": 5,
+    "virtual": 9,
+    "automated": 5,
+    "scalable": 5,
+    "revenue": 7
+   },
+   "why": {
+    "feasible": "Departments want someone with a record of wins, so the first ones are hard.",
+    "virtual": "Phone and email cover nearly all of it.",
+    "automated": "AI drafts well, but the facts come from interviews.",
+    "scalable": "Each application takes real hours, and deadlines bunch together."
+   },
+   "risk": "The biggest federal round opens about once a year, so income is lumpy. Check each grant's rules on what a writer may charge.",
+   "proof": [
+    {
+     "claim": "One specialist firm charged $975 to $1,200 up front per application in 2025, plus a fee if it won.",
+     "url": "https://miamitownship.net/wp-content/uploads/2025/10/GrantSourceProfessionals.FeeStructure.2025.pdf",
+     "source": "Grant Source Professionals",
+     "type": "price",
+     "find": ""
+    },
+    {
+     "claim": "A fire-service guide explains how departments hire grant writers and what to check.",
+     "url": "https://www.firerescue1.com/fire-grants/articles/how-to-hire-a-fire-grant-writer-hLM3T8gao7dwCAGe/",
+     "source": "FireRescue1",
+     "type": "context",
+     "find": "grant writer"
+    }
+   ],
+   "added": "2026-12-22",
+   "seed": true,
+   "overall": 6.0
+  },
+  {
+   "id": "eu-product-safety-files",
+   "name": "EU safety paperwork for small online sellers",
+   "line": "Sellers shipping products to Europe need a safety file and warning labels. You prepare them for a flat price.",
+   "kind": "Documents",
+   "buyer": "Etsy, Amazon and Shopify sellers outside Europe with 5 to 100 products, especially home goods, pet products and accessories.",
+   "ai": "Reads the product details, drafts the risk assessment, warnings and label text, and translates them.",
+   "you": "Check each file against the law's list, and partner with a company in Europe that can legally act as the seller's contact there.",
+   "price": "About $250 a product type",
+   "startCost": "$50 to $150",
+   "firstSale": "4 to 8 weeks",
+   "steps": [
+    "Read the EU's product safety rule and list exactly what a file must contain.",
+    "Prepare one complete sample for a simple product such as a candle holder.",
+    "Agree terms with one Europe-based contact company, then offer both parts together in seller groups."
+   ],
+   "money": {
+    "unit": "product files",
+    "lowQty": 3,
+    "highQty": 12,
+    "each": 250,
+    "low": 750,
+    "high": 3000
+   },
+   "strength": "some",
+   "scores": {
+    "feasible": 5,
+    "virtual": 10,
+    "automated": 6,
+    "scalable": 6,
+    "revenue": 6
+   },
+   "why": {
+    "feasible": "The rules take real study, and you need a partner in Europe.",
+    "virtual": "All paperwork, no physical goods needed.",
+    "automated": "Drafting is quick, but a person must check safety claims.",
+    "scalable": "Similar products reuse most of a file."
+   },
+   "risk": "A bad safety file can hurt someone and get a seller banned. Stay away from toys, cosmetics and electronics, which have stricter rules.",
+   "proof": [
+    {
+     "claim": "EaseCert charges from €400 per product type for the documents and the EU contact.",
+     "url": "https://easecert.com/pages/affordable-eu-responsible-person-amazon-etsy-gpsr-compliance",
+     "source": "EaseCert",
+     "type": "price",
+     "find": "€400 per product type"
+    },
+    {
+     "claim": "Another provider charges €199 to €549 a year for the EU contact role, the part you would partner on.",
+     "url": "https://eugpsr.pages.dev/pricing/",
+     "source": "EU GPSR",
+     "type": "price",
+     "find": "€549"
+    }
+   ],
+   "added": "2026-12-22",
+   "seed": true,
+   "overall": 6.3
+  },
+  {
+   "id": "property-tax-appeal-packet",
+   "name": "Property tax appeal packets for one county",
+   "line": "Homeowners enter an address and get the evidence and forms to appeal their own tax bill, for one flat price.",
+   "kind": "Documents",
+   "buyer": "Homeowners who think their house is valued too high but will not spend a weekend gathering comparable sales.",
+   "ai": "Finds similar homes that are valued lower or sold for less, writes the argument, and fills in the county's form.",
+   "you": "Learn one county's rules, check the data, and refund anyone who has no case.",
+   "price": "$49, one time",
+   "startCost": "$0 to $100, depending on county data",
+   "firstSale": "Depends on the county's appeal season",
+   "steps": [
+    "Find a county with free sales and assessment data and read its appeal rules.",
+    "Build packets for five homes and compare them with a paid one.",
+    "Mail or post an offer to owners in one over-valued neighbourhood before the deadline."
+   ],
+   "money": {
+    "unit": "packets, averaged over the year",
+    "lowQty": 15,
+    "highQty": 90,
+    "each": 49,
+    "low": 735,
+    "high": 4410
+   },
+   "strength": "some",
+   "scores": {
+    "feasible": 6,
+    "virtual": 10,
+    "automated": 9,
+    "scalable": 7,
+    "revenue": 7
+   },
+   "why": {
+    "feasible": "One county is manageable. The data differs everywhere.",
+    "virtual": "The customer files it, so you never go anywhere.",
+    "automated": "Address in, packet out.",
+    "scalable": "Each new county is a fresh round of data work."
+   },
+   "risk": "Appeal season lasts weeks, not months. Some states limit who may represent an owner, so sell a packet they file themselves and never promise a result.",
+   "proof": [
+    {
+     "claim": "AppealDesk sells this for $49 in all 50 states, with a refund if there is no case.",
+     "url": "https://www.appealdesk.com/",
+     "source": "AppealDesk",
+     "type": "price",
+     "find": "$49 flat fee"
+    },
+    {
+     "claim": "County officials near Atlanta reminded residents that they can appeal without paying anyone.",
+     "url": "https://www.ajc.com/news/2025/07/some-companies-offer-paid-help-with-taxes-county-officials-say-its-free",
+     "source": "Atlanta Journal-Constitution",
+     "type": "context",
+     "find": "for free"
+    }
+   ],
+   "added": "2026-12-22",
+   "seed": true,
+   "overall": 7.5
+  },
+  {
+   "id": "calculator-library",
+   "name": "A library of calculators for one topic",
+   "line": "Hundreds of accurate, free calculators around one subject, paid for by ads and by companies that want to use them.",
+   "kind": "Website",
+   "buyer": "Advertisers pay for the visitors. Later, small companies pay to put a calculator on their own site.",
+   "ai": "Builds each calculator, writes the explanation, and checks the figures against official sources when rates change.",
+   "you": "Choose the topic, check the maths, and decide what to build from what people search for.",
+   "price": "Free to use, earning roughly $20 for every 1,000 monthly visitors",
+   "startCost": "$12 for a domain name",
+   "firstSale": "4 to 8 months, because search traffic is slow",
+   "steps": [
+    "List 50 questions with a number as the answer in one topic, such as concrete, sewing or pet doses.",
+    "Search each one and mark those where the top result is ugly, slow or wrong.",
+    "Publish the best 10 with sources shown, then watch which ones Google sends people to."
+   ],
+   "money": {
+    "unit": "thousand monthly visitors",
+    "lowQty": 10,
+    "highQty": 60,
+    "each": 20,
+    "low": 200,
+    "high": 1200
+   },
+   "strength": "strong",
+   "scores": {
+    "feasible": 8,
+    "virtual": 10,
+    "automated": 8,
+    "scalable": 7,
+    "revenue": 4
+   },
+   "why": {
+    "feasible": "AI can build a working calculator in an hour, with no customers to talk to.",
+    "virtual": "It is only a website.",
+    "automated": "After launch, it mostly needs yearly number updates.",
+    "scalable": "More pages bring more visitors, but ad money per visitor is low."
+   },
+   "risk": "Google may answer the question itself and send nobody. Choose sums that need several inputs, and expect months with no income.",
+   "proof": [
+    {
+     "claim": "CountryTaxCalc earns about $1,000 a month from ads with 40,000 to 50,000 monthly users. Its owner built it with Claude and could not code.",
+     "url": "https://www.nichepursuits.com/daniel-kloss/",
+     "source": "Niche Pursuits",
+     "type": "reported",
+     "find": "Around $1,000 in monthly advertising revenue"
+    },
+    {
+     "claim": "The live site covers more than 111 countries.",
+     "url": "https://www.countrytaxcalc.com",
+     "source": "CountryTaxCalc",
+     "type": "context",
+     "find": "111+ countries"
+    }
+   ],
+   "added": "2026-12-22",
+   "seed": true,
+   "overall": 7.3
+  },
+  {
+   "id": "one-permit-done-for-you",
+   "name": "One annoying permit, done for people",
+   "line": "Pick a single permit that confuses everyone, build the clearest guide to it, and fill it in for a flat fee.",
+   "kind": "Service",
+   "buyer": "People who need one permit once and dread the form: moving-truck parking, short-term rental registration, market stalls, block parties.",
+   "ai": "Asks simple questions, fills in the city's form, checks the documents, and tracks the status.",
+   "you": "Submit it, call the office when it gets stuck, and keep up when the rules change.",
+   "price": "$85 plus the city's own fee",
+   "startCost": "Under $50",
+   "firstSale": "3 to 6 weeks",
+   "steps": [
+    "Read reviews and local groups to find the permit people complain about most in five big cities.",
+    "Apply for one yourself, or help a friend, and write down each confusing step.",
+    "Publish the free guide, with a button that says you will do it for $85."
+   ],
+   "money": {
+    "unit": "applications",
+    "lowQty": 5,
+    "highQty": 30,
+    "each": 85,
+    "low": 425,
+    "high": 2550
+   },
+   "strength": "strong",
+   "scores": {
+    "feasible": 7,
+    "virtual": 7,
+    "automated": 6,
+    "scalable": 6,
+    "revenue": 6
+   },
+   "why": {
+    "feasible": "No licence is needed for most city permits, and demand is easy to test.",
+    "virtual": "The form is online, though some permits need a sign put up.",
+    "automated": "Forms fill themselves in, but offices still need calls.",
+    "scalable": "Every new city has its own rules."
+   },
+   "risk": "Some paperwork, such as immigration, may only be handled by licensed people. Stay with simple city permits, and say clearly that you are not the government.",
+   "proof": [
+    {
+     "claim": "Easy Moving Permits took in about $28,000 in its last 12 months, but only about $900 in the last 30 days. It is seasonal.",
+     "url": "https://trustmrr.com/startup/easy-moving-permits.md",
+     "source": "TrustMRR",
+     "type": "verified",
+     "find": "Last 12 months | $28,"
+    },
+    {
+     "claim": "It charges an $85 service fee plus city fees.",
+     "url": "https://easymovingpermits.com",
+     "source": "Easy Moving Permits",
+     "type": "price",
+     "find": "$85 service fee plus city fees"
+    },
+    {
+     "claim": "Get Brazil Visa handles visa applications with a licensed lawyer and took in about $4,200 in 30 days.",
+     "url": "https://trustmrr.com/startup/get-brazil-visa.md",
+     "source": "TrustMRR",
+     "type": "verified",
+     "find": "Last 30 days | $4,"
+    }
+   ],
+   "added": "2026-12-22",
+   "seed": true,
+   "overall": 6.5
+  },
+  {
+   "id": "chat-to-dated-record",
+   "name": "Turn years of messages into one dated record",
+   "line": "Upload a chat export with its voice notes and get one readable, dated document, paid per conversation.",
+   "kind": "Documents",
+   "buyer": "People who need messages in order: separated parents, landlords and tenants, contractors in a payment dispute, families saving a loved one's voice notes.",
+   "ai": "Transcribes every voice note, puts it in the right place, and adds a summary and dates.",
+   "you": "Keep it private and reliable, and answer the odd worried email.",
+   "price": "$7 to $15 a conversation",
+   "startCost": "Under $50",
+   "firstSale": "3 to 5 weeks",
+   "steps": [
+    "Export one of your own long chats and turn it into a clean PDF.",
+    "Choose one group, such as landlords, and write the page only for them.",
+    "Answer 20 questions online from people asking how to print or transcribe a chat."
+   ],
+   "money": {
+    "unit": "orders",
+    "lowQty": 30,
+    "highQty": 200,
+    "each": 9,
+    "low": 270,
+    "high": 1800
+   },
+   "strength": "strong",
+   "scores": {
+    "feasible": 8,
+    "virtual": 10,
+    "automated": 10,
+    "scalable": 7,
+    "revenue": 5
+   },
+   "why": {
+    "feasible": "A small, clear tool that one person can build with AI.",
+    "virtual": "Upload, pay, download.",
+    "automated": "No human step in a normal order.",
+    "scalable": "Works in any language, but most people buy only once."
+   },
+   "risk": "These are people's most private messages. Delete files quickly, say so plainly, and never call the result legal evidence.",
+   "proof": [
+    {
+     "claim": "ThreadRecap does this for WhatsApp and took in about $1,100 in 30 days.",
+     "url": "https://trustmrr.com/startup/threadrecap.md",
+     "source": "TrustMRR",
+     "type": "verified",
+     "find": "Last 30 days | $1,"
+    },
+    {
+     "claim": "It charges $7 for a chat with an hour of audio.",
+     "url": "https://www.threadrecap.com",
+     "source": "ThreadRecap",
+     "type": "price",
+     "find": "$7 for the Document package"
+    }
+   ],
+   "added": "2026-12-22",
+   "seed": true,
+   "overall": 8.0
+  },
+  {
+   "id": "old-software-connector",
+   "name": "A connector for one old program",
+   "line": "Many businesses run on old software that nothing modern can talk to. Build the bridge and charge for each connection.",
+   "kind": "Software",
+   "buyer": "Software makers and consultants whose customers are stuck on an old accounting, dental, church or warehouse program.",
+   "ai": "Reads the old manuals, writes and tests the connection code, and answers developers' setup questions.",
+   "you": "Choose the program, get legal access to a copy, and fix it when an update breaks something.",
+   "price": "$49 a connection each month",
+   "startCost": "$100 to $500 for the software and a test computer",
+   "firstSale": "3 to 5 months",
+   "steps": [
+    "Search job sites for people hired to move data in or out of old programs, and note which names repeat.",
+    "Read three programs' terms and technical documents to see what they allow.",
+    "Offer one consultant a working export for their client, done once for a fee."
+   ],
+   "money": {
+    "unit": "connections",
+    "lowQty": 10,
+    "highQty": 50,
+    "each": 49,
+    "low": 490,
+    "high": 2450
+   },
+   "strength": "strong",
+   "scores": {
+    "feasible": 3,
+    "virtual": 10,
+    "automated": 9,
+    "scalable": 9,
+    "revenue": 6
+   },
+   "why": {
+    "feasible": "The hardest build here. It takes patience with old technology.",
+    "virtual": "Runs on servers and is sold online.",
+    "automated": "Once stable, it works all day without you.",
+    "scalable": "Each software maker who signs up brings many customers."
+   },
+   "risk": "The software's owner can block you or release its own connection. Check the licence before you write anything.",
+   "proof": [
+    {
+     "claim": "Conductor, a connector for QuickBooks Desktop, took in about $48,000 in 30 days.",
+     "url": "https://trustmrr.com/startup/conductor.md",
+     "source": "TrustMRR",
+     "type": "verified",
+     "find": "Last 30 days | $47,"
+    },
+    {
+     "claim": "It charges $49 a month for each company file.",
+     "url": "https://conductor.is/pricing",
+     "source": "Conductor",
+     "type": "price",
+     "find": "$49 per company file per month"
+    }
+   ],
+   "added": "2026-12-22",
+   "seed": true,
+   "overall": 6.8
+  }
+ ],
+ "rejected": [
+  {
+   "name": "Repair estimates from home inspection reports",
+   "why": "Thumbtack now does this free, within 24 hours.",
+   "date": "2026-12-22",
+   "url": "https://repair.thumbtack.com/repair-pricing/realtors"
+  },
+  {
+   "name": "Building permit leads for contractors",
+   "why": "The same city data now costs a contractor about $2 to $8 a month on Apify, so there is nothing left to charge for.",
+   "date": "2026-12-22",
+   "url": "https://apify.com/lowlanddata/building-permit-monitor"
+  },
+  {
+   "name": "Customs code finder for Shopify stores",
+   "why": "Several apps already do this from $9.99 a month, with free plans.",
+   "date": "2026-12-22",
+   "url": "https://apps.shopify.com/hs-code-ai"
+  },
+  {
+   "name": "Amazon seller refund claims",
+   "why": "Services charge up to 25%, but sellers can now run the same audit with one AI prompt, and most claims expire after 60 days.",
+   "date": "2026-12-22",
+   "url": "https://www.sellerlabs.com/blog/fba-reimbursement-audit-amazon-owes-you-2026/"
+  },
+  {
+   "name": "Notion and other digital templates",
+   "why": "A seller making $8,000 to $10,000 a month says his template sales fell 30% to 40% because AI now makes them for free.",
+   "date": "2026-12-22",
+   "url": "https://www.nichepursuits.com/anfernee-tan/"
+  }
+ ]
+}

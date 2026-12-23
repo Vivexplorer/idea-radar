@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Idea Radar</title>
+<meta name="description" content="Businesses one person can run with AI, scored and backed by proof. One or two added every morning.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ffd91a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Skeleton: one ranked directory list; a row opens in place. Look: a printed business directory. */
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 800;font-stretch:62% 125%;font-display:swap}
+:root{
+  color-scheme:light;
+  --yellow:#ffd91a;--yellow-rgb:255 217 26;--ink:#16150f;--soft:#57544a;--line:#dcd9cc;--paper:#fff;--fold:#fbf9f0;--blue:#1239c4;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+  --small:.875rem;--big:1.25rem;--title:clamp(2.25rem,1.6rem + 2.6vw,3.5rem);--r:6px;
+  --cols:minmax(0,1fr) 64px repeat(4,72px) 210px 44px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--s7);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+::selection{background:var(--yellow);color:var(--ink)}
+a{color:var(--blue);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:2px}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}
+.skip{position:absolute;left:-999px}.skip:focus{left:var(--s4);top:var(--s4);background:var(--paper);padding:var(--s3);z-index:9}
+
+.top{background:var(--yellow);padding-block:var(--s6) var(--s5)}
+h1{font-size:var(--title);font-weight:800;font-stretch:75%;line-height:1;letter-spacing:-.015em}
+.lead{font-size:var(--big);line-height:1.4;max-width:42rem;margin-top:var(--s3)}
+.ran{margin-top:var(--s3);font-size:var(--small)}
+.late{font-weight:700}
+
+.tools{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:2px solid var(--ink)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;padding-block:var(--s3)}
+.tools input,.tools select{height:44px;border:1px solid var(--soft);border-radius:var(--r);background:var(--paper);padding-inline:var(--s3)}
+.tools input{flex:1 1 220px}
+.tools label{display:flex;align-items:center;gap:var(--s2)}
+.pick{height:44px;padding-inline:var(--s4);border:1px solid var(--soft);border-radius:var(--r);background:var(--paper);cursor:pointer}
+.pick:hover{background:var(--fold)}
+.pick[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.head,.row{display:grid;grid-template-columns:var(--cols);align-items:stretch}
+.head{font-size:var(--small);color:var(--soft);border-bottom:1px solid var(--line)}
+.head button{border:0;background:none;padding:var(--s3) var(--s1);min-height:44px;cursor:pointer;text-align:center;font-size:inherit}
+.head button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.head button[aria-pressed=true]{color:var(--ink);font-weight:700}
+.head button:first-child{text-align:left;padding-left:0}
+.head .m{text-align:left;padding-left:var(--s4)}
+.item{border-bottom:1px solid var(--line);scroll-margin-top:69px}
+.row{position:relative}
+.open{grid-column:1;border:0;background:none;text-align:left;padding:var(--s4) var(--s5) var(--s4) 0;cursor:pointer}
+.open::after{content:"";position:absolute;inset:0 44px 0 0}
+.name{display:block;font-size:var(--big);font-weight:700;font-stretch:88%;line-height:1.2}
+.chev{width:16px;height:16px;margin-left:6px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+[aria-expanded=true] .chev{transform:scaleY(-1)}
+.row:hover .name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.new{display:inline-block;background:var(--ink);color:var(--yellow);font-size:.8125rem;font-weight:700;font-stretch:100%;line-height:1;padding:4px 6px;border-radius:3px;margin-left:var(--s2);vertical-align:3px}
+.desc{display:block;color:var(--soft);margin-top:var(--s1);font-size:.9375rem;line-height:1.45}
+.all{display:grid;place-items:center;font-size:1.5rem;font-weight:800;font-stretch:80%}
+.cell{display:grid;place-items:center;font-weight:600;border-left:1px solid var(--paper);background:rgb(var(--yellow-rgb)/calc((var(--v) - 1)/9))}
+.cell span{display:none}
+.money{padding:var(--s4) 0 var(--s4) var(--s4);display:grid;align-content:center;gap:var(--s2)}
+.money b{font-weight:600;white-space:nowrap}
+.track{height:8px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat;position:relative}
+.track i{position:absolute;inset-block:0;background:var(--ink);border-radius:2px}
+.star{border:0;background:none;cursor:pointer;display:grid;place-items:center;min-height:44px}
+.star svg{width:22px;height:22px;fill:none;stroke:var(--soft);stroke-width:1.75;stroke-linejoin:round}
+.star:hover svg{stroke:var(--ink)}.star[aria-pressed=true] svg{fill:var(--yellow);stroke:var(--ink)}
+
+.more{background:var(--fold);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--s5) var(--s7);padding:var(--s5) var(--s5) var(--s6)}
+.more[hidden]{display:none}
+.more h3{font-size:1rem;font-weight:700;margin-bottom:var(--s1)}
+.more section+section{margin-top:var(--s5)}
+.more p,.more li{max-width:66ch}
+.more ol,.more ul{padding-left:1.25em;display:grid;gap:var(--s2)}
+.facts{display:grid;gap:var(--s2)}
+.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:var(--s3)}
+.facts dt{color:var(--soft)}
+.proof small{display:block;font-size:var(--small);color:var(--soft)}
+.reasons div{grid-template-columns:110px minmax(0,1fr)}
+
+.none{padding-block:var(--s7);font-size:var(--big)}
+.end{margin-top:var(--s8);background:var(--yellow);padding-block:var(--s7) var(--s8)}
+.end .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s7)}
+.end h2{font-size:1.75rem;font-weight:800;font-stretch:80%;line-height:1.1;margin-bottom:var(--s4)}
+.end p+p{margin-top:var(--s3)}
+.end a{color:var(--ink)}
+.end ul{list-style:none;padding:0;display:grid;gap:var(--s4)}
+.end li b{display:block}
+
+@media(max-width:1020px){
+  :root{--cols:minmax(0,1fr) 56px repeat(4,70px) 160px 44px}
+  .head{font-size:.8125rem}
+}
+@media(max-width:860px){
+  .head{display:none}
+  .row{grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:var(--s4)}
+  .open{grid-column:1/5;grid-row:1;padding:var(--s4) 52px var(--s3) 0}
+  .star{position:absolute;top:var(--s1);right:-11px;width:44px;height:44px}
+  .all{grid-column:1;grid-row:2;place-items:center start}
+  .all::after{content:"out of 10";font-size:.8125rem;font-weight:400;font-stretch:100%;color:var(--soft)}
+  .money{grid-column:2/5;grid-row:2;padding:var(--s1) 0 var(--s3) var(--s3)}
+  .cell{grid-row:3;padding-block:var(--s2);line-height:1.25}
+  .cell:nth-of-type(n){border-left:1px solid var(--paper)}
+  .cell span{display:block;font-size:.8125rem;font-weight:400}
+  .open::after{inset:0 44px 0 0}
+  .more{grid-template-columns:minmax(0,1fr);margin-inline:-20px;padding-inline:20px}
+  .end .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  .tools{position:static}.item{scroll-margin-top:0}
+  .tools input{flex-basis:100%}.tools label{flex:1}.tools select{width:100%}
+}
+@media(pointer:coarse) and (max-height:500px){.tools{position:static}}
+</style>
+</head>
+<body>
+<a class="skip" href="#list">Skip to the ideas</a>
+<header class="top"><div class="wrap">
+  <h1>Idea Radar</h1>
+  <p class="lead" id="lead">Businesses one person can run with AI. Each has proof that somebody already pays for it.</p>
+  <p class="ran" id="ran"></p>
+</div></header>
+<div class="tools"><div class="wrap">
+  <input id="q" type="search" placeholder="Search ideas" aria-label="Search ideas" autocomplete="off">
+  <label><span class="vh">Type</span><select id="kind"><option value="">All types</option></select></label>
+  <label><span class="vh">Sort by</span><select id="sort">
+    <option value="overall">Best overall</option><option value="added">Newest</option><option value="feasible">Most feasible</option>
+    <option value="virtual">Most virtual</option><option value="automated">Most automated</option><option value="scalable">Most scalable</option><option value="money">Top revenue</option>
+  </select></label>
+  <button class="pick" id="saved" type="button" aria-pressed="false">Saved</button>
+</div></div>
+<main class="wrap" id="list" tabindex="-1">
+  <div class="head" id="head"></div>
+  <div id="items"><p class="none">Loading ideas</p></div>
+</main>
+<footer class="end"><div class="wrap">
+  <section><h2>How the scores work</h2>
+    <p>Scores run from 1 to 10. The overall score is 30% feasible, 20% revenue, 20% automated, 15% scalable and 15% virtual.</p>
+    <p>Monthly revenue is an estimate for one person after about a year of steady work, before costs. Open an idea to see the sum behind it. Many people who try will earn less, and some will earn nothing.</p>
+    <p>"Verified" means TrustMRR read the figure from the company's payment provider. "Reported" means the founder said it. Figures were true on the day the idea was added.</p>
+    <p>Sources are founder interviews, YouTube channels, Hacker News, Product Hunt, TrustMRR, Starter Story and web searches. Reddit blocks automated reading, so it is not included.</p>
+  </section>
+  <section><h2>Looked good, turned down</h2><ul id="no"></ul></section>
+</div></footer>
+<noscript><p class="wrap">Idea Radar needs JavaScript to show the list.</p></noscript>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const link = u => /^https:\/\//.test(u) ? esc(u) : "#";
+const usd = n => "$" + Number(n).toLocaleString("en-US");
+const day = s => { const [y, m, d] = String(s).split("-").map(Number); return new Date(y, m - 1, d); };
+const nice = s => day(s).toLocaleDateString("en-US", {month: "long", day: "numeric"});
+const RATED = [["feasible", "Feasible"], ["virtual", "Virtual"], ["automated", "Automated"], ["scalable", "Scalable"]];
+const PROOF = {verified: "Verified revenue", reported: "Founder's own figure", price: "Published price", official: "Official source", context: "Background"};
+const STRENGTH = {strong: "Strong. A similar business has shown its revenue.", some: "Some. Prices are public, but revenue is less certain.", thin: "Thin. People charge for it, but no revenue was found."};
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+let data, top = 5000, saved = new Set(store.get("idea-radar:saved", [])), only = false;
+const open = new Set();
+
+const mid = i => (i.money.low + i.money.high) / 2;
+const val = (i, k) => k === "overall" ? i.overall : k === "money" ? mid(i) : k === "added" ? day(i.added).getTime() : i.scores[k];
+
+function row(i) {
+  const id = esc(i.id), on = open.has(i.id), left = i.money.low / top * 100, wide = (i.money.high - i.money.low) / top * 100;
+  return `<article class="item" id="${id}"><div class="row">
+<button class="open" type="button" data-open="${id}" aria-expanded="${on}" aria-controls="${id}-more"><span class="name">${esc(i.name)}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>${isNew(i) ? '<span class="new">New</span>' : ""}</span><span class="desc">${esc(i.line)}</span></button>
+<div class="all"><span class="vh">Overall score </span>${i.overall.toFixed(1)}</div>
+${RATED.map(([k, n]) => `<div class="cell" style="--v:${Number(i.scores[k])}"><span>${n}</span>${Number(i.scores[k])}</div>`).join("")}
+<div class="money"><b><span class="vh">Estimated monthly revenue </span>${usd(i.money.low)} to ${usd(i.money.high)}</b><div class="track" aria-hidden="true"><i style="left:${left}%;width:${wide}%"></i></div></div>
+<button class="star" type="button" data-star="${id}" aria-pressed="${saved.has(i.id)}" aria-label="Save ${esc(i.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+</div><div class="more" id="${id}-more"${on ? "" : " hidden"}>${on ? more(i) : ""}</div></article>`;
+}
+
+function more(i) {
+  const m = i.money;
+  return `<div>
+<section><h3>Who pays</h3><p>${esc(i.buyer)}</p></section>
+<section><h3>What AI does</h3><p>${esc(i.ai)}</p></section>
+<section><h3>What you do</h3><p>${esc(i.you)}</p></section>
+<section><h3>First three steps</h3><ol>${i.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></section>
+<section><h3>What could go wrong</h3><p>${esc(i.risk)}</p></section>
+</div><div>
+<section><h3>The money</h3><dl class="facts">
+<div><dt>Estimate</dt><dd>${Number(m.lowQty).toLocaleString("en-US")} to ${Number(m.highQty).toLocaleString("en-US")} ${esc(m.unit)} at ${usd(m.each)} each is ${usd(m.low)} to ${usd(m.high)} a month</dd></div>
+<div><dt>Price</dt><dd>${esc(i.price)}</dd></div>
+<div><dt>Cost to start</dt><dd>${esc(i.startCost)}</dd></div>
+<div><dt>First sale</dt><dd>${esc(i.firstSale)}</dd></div>
+<div><dt>Evidence</dt><dd>${esc(STRENGTH[i.strength])}</dd></div></dl></section>
+<section><h3>Proof</h3><ul class="proof">${i.proof.map(p => `<li>${esc(p.claim)}<small>${esc(PROOF[p.type])}: <a href="${link(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a></small></li>`).join("")}</ul></section>
+<section><h3>Why these scores</h3><dl class="facts reasons">${RATED.map(([k, n]) => `<div><dt>${n} ${Number(i.scores[k])}</dt><dd>${esc(i.why[k])}</dd></div>`).join("")}</dl></section>
+<section><p>Added ${esc(nice(i.added))}</p></section></div>`;
+}
+
+const isNew = i => !i.seed && (Date.now() - day(i.added)) / 864e5 < 2;
+
+function draw() {
+  const q = $("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean), kind = $("kind").value, key = $("sort").value;
+  const list = data.ideas.filter(i => (!kind || i.kind === kind) && (!only || saved.has(i.id)) &&
+    q.every(w => `${i.name} ${i.line} ${i.buyer} ${i.ai} ${i.kind}`.toLowerCase().includes(w)))
+    .sort((a, b) => val(b, key) - val(a, key) || b.overall - a.overall || a.name.localeCompare(b.name));
+  $("head").innerHTML = [["added", "Newest first"], ["overall", "Overall"], ...RATED, ["money", "Estimated monthly revenue"]]
+    .map(([k, n]) => `<button type="button" data-sort="${k}" aria-pressed="${k === key}"${k === "money" ? ' class="m"' : ""}>${n}</button>`).join("");
+  $("items").innerHTML = list.map(row).join("") ||
+    `<p class="none">${only && !saved.size ? "Nothing saved yet. Use the bookmark beside an idea to keep it here." : "No ideas match. Try fewer words or another type."}</p>`;
+}
+
+function toggle(id, force) {
+  const art = $(id), i = data.ideas.find(x => x.id === id);
+  if (!art || !i) return;
+  const on = force ?? !open.has(id), box = $(id + "-more");
+  on ? open.add(id) : open.delete(id);
+  if (on) box.innerHTML = more(i);
+  box.hidden = !on;
+  art.querySelector(".open").setAttribute("aria-expanded", on);
+}
+
+function fromHash() {
+  const id = location.hash.slice(1);
+  if (id && data.ideas.some(i => i.id === id)) { toggle(id, true); $(id)?.scrollIntoView(); }
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b || !data) return;
+  if (b.dataset.open) { toggle(b.dataset.open); if (open.has(b.dataset.open)) history.replaceState(null, "", "#" + b.dataset.open); }
+  else if (b.dataset.sort) { const k = b.dataset.sort; $("sort").value = k; store.set("idea-radar:sort", k); draw(); $("head").querySelector(`[data-sort=${k}]`).focus(); }
+  else if (b.dataset.star) {
+    const id = b.dataset.star;
+    saved.has(id) ? saved.delete(id) : saved.add(id);
+    store.set("idea-radar:saved", [...saved]);
+    b.setAttribute("aria-pressed", saved.has(id));
+    if (only) draw();
+  }
+  else if (b.id === "saved") { only = !only; b.setAttribute("aria-pressed", only); draw(); }
+});
+$("q").addEventListener("input", () => data && draw());
+$("kind").addEventListener("change", () => data && draw());
+$("sort").addEventListener("change", () => { store.set("idea-radar:sort", $("sort").value); data && draw(); });
+addEventListener("hashchange", () => data && fromHash());
+
+fetch("data/ideas.json", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  data = d;
+  top = Math.ceil(Math.max(...d.ideas.map(i => i.money.high)) / 1000) * 1000;
+  $("lead").textContent = `${d.ideas.length} businesses one person can run with AI. Each has proof that somebody already pays for it.`;
+  const run = d.lastRun, late = (Date.now() - day(run.date)) / 864e5 > 2.5;
+  $("ran").textContent = late ? `The morning update has not run since ${nice(run.date)}.` : `Last updated ${nice(run.date)}, after reading ${run.read} new posts and listings. ${run.note}`.trim();
+  $("ran").classList.toggle("late", late);
+  $("kind").insertAdjacentHTML("beforeend", [...new Set(d.ideas.map(i => i.kind))].sort().map(k => `<option>${esc(k)}</option>`).join(""));
+  const s = store.get("idea-radar:sort", "overall");
+  if ([...$("sort").options].some(o => o.value === s)) $("sort").value = s;
+  $("no").innerHTML = d.rejected.slice(0, 12).map(r => `<li><b>${esc(r.name)}</b>${esc(r.why)}${r.url ? ` <a href="${link(r.url)}" target="_blank" rel="noopener">Source</a>` : ""}</li>`).join("");
+  draw(); fromHash();
+}).catch(() => { $("items").innerHTML = '<p class="none">The ideas did not load. Check your connection and refresh the page.</p>'; });
+}
+</script>
+</body>
+</html>

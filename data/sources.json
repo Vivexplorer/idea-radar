@@ -1,0 +1,15 @@
+{
+ "feeds": {
+  "Niche Pursuits": "https://www.nichepursuits.com/feed/",
+  "Product Hunt": "https://www.producthunt.com/feed",
+  "Show HN": "https://hnrss.org/show?points=30",
+  "Lenny's Newsletter": "https://www.lennysnewsletter.com/feed"
+ },
+ "youtube": {
+  "Starter Story": "UChhw6DlKKTQ9mYSpTfXUYqA",
+  "Greg Isenberg": "UCPjNBjflYl0-HQtUvOx0Ibw",
+  "Nate Herk": "UC2ojq-nuP8ceeHqiroeKhBA",
+  "My First Million": "UCyaN6mg5u8Cjy2ZI4ikWaug"
+ },
+ "hackernews": ["MRR", "paying customers", "side project revenue", "small business"]
+}
